@@ -22,14 +22,30 @@
 [![Rust](https://img.shields.io/badge/Rust-1.91-000000.svg)](contracts/Cargo.toml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](.github/CONTRIBUTING.md)
 
+> **Migration notice (2026-12-13).** This monorepo is retained as a historical
+> migration reference. Active development lives in the polyrepos:
+> [Contracts](https://github.com/Zulu089017/StellarPay-Contracts),
+> [Backend](https://github.com/Zulu089017/StellarPay-Backend),
+> [SDK](https://github.com/Zulu089017/StellarPay-SDK),
+> [Frontend](https://github.com/Zulu089017/StellarPay-Frontend),
+> [Infrastructure](https://github.com/Zulu089017/StellarPay-Infrastructure) and
+> [Documentation](https://github.com/Zulu089017/StellarPay-Documentation). The
+> **6/6 WASM parity** recorded below applies only to this tree's 2026-11-04
+> snapshot (`soroban-sdk 27.0.6`). The current polyrepo source pins 29.0.1 and
+> measured parity is **0/6**; test counts and deployment claims here do not
+> describe the polyrepos. See the
+> [verification status](https://github.com/Zulu089017/StellarPay-Documentation/blob/main/verification-status.md)
+> and
+> [`release-checklist.md`](https://github.com/Zulu089017/StellarPay-Documentation/blob/main/release-checklist.md).
+
 > ⚠️ **Project status: testnet, pre-audit, unaudited.** The Soroban contracts,
 > the EVM bridge, and the off-chain services are functional and covered by
 > automated tests, but **no external security audit has been performed**. There
 > is no mainnet deployment and no live hosted dashboard. **Do not deposit real
 > assets.** A live testnet lifecycle was executed on 2026-11-04 against the
-> seven deployed contracts (6/6 WASM parity with this source tree; hashes and
-> transaction evidence in [`DEPLOYMENTS.md`](DEPLOYMENTS.md)). That run also
-> **proved two critical liquidation defects** — see
+> seven deployed contracts (this snapshot recorded 6/6 WASM parity at the time;
+> hashes and transaction evidence in [`DEPLOYMENTS.md`](DEPLOYMENTS.md)). That
+> run also **proved two critical liquidation defects** — see
 > [Known limitations](#known-limitations). See
 > [Security, risk and audit status](#security-risk-and-audit-status).
 
