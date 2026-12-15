@@ -22,9 +22,9 @@
 [![Rust](https://img.shields.io/badge/Rust-1.91-000000.svg)](contracts/Cargo.toml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](.github/CONTRIBUTING.md)
 
-> **Migration notice (2026-12-13).** This monorepo is retained as a historical
-> migration reference. Active development lives in the polyrepos:
-> [Contracts](https://github.com/Zulu089017/StellarPay-Contracts),
+> **Migration notice (2026-12-13, updated 2026-12-15).** This monorepo is
+> retained as a historical migration reference. Active development lives in the
+> polyrepos: [Contracts](https://github.com/Zulu089017/StellarPay-Contracts),
 > [Backend](https://github.com/Zulu089017/StellarPay-Backend),
 > [SDK](https://github.com/Zulu089017/StellarPay-SDK),
 > [Frontend](https://github.com/Zulu089017/StellarPay-Frontend),
@@ -37,6 +37,9 @@
 > [verification status](https://github.com/Zulu089017/StellarPay-Documentation/blob/main/verification-status.md)
 > and
 > [`release-checklist.md`](https://github.com/Zulu089017/StellarPay-Documentation/blob/main/release-checklist.md).
+> Follow-up work completed in the polyrepos includes real token custody in
+> `StellarPay-Contracts`, the unwrap → `Bridge.release` wiring (issue #71), the
+> X-1…X-4 reconciler invariants, and the `cargo audit` CI gate.
 
 > ⚠️ **Project status: testnet, pre-audit, unaudited.** The Soroban contracts,
 > the EVM bridge, and the off-chain services are functional and covered by
