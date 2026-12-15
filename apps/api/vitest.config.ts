@@ -8,8 +8,10 @@ export default defineConfig({
     // These are set here (applied to each worker before the module graph is
     // evaluated) so `buildApp` / `PrismaClient` boot successfully even when
     // `global-setup.ts` (globalSetup) is what normally provides them.
+    // DATABASE_URL is deliberately not set here: global-setup.ts starts a
+    // Postgres testcontainer and exports its random mapped port. A static
+    // localhost value would override that URL in every worker.
     env: {
-      DATABASE_URL: "postgresql://spg:spg@localhost:5432/spg",
       STELLAR_RPC: "https://horizon-testnet.stellar.org",
       STELLAR_NETWORK_PASSPHRASE: "Test SDF Network ; September 2015",
       STELLAR_CONTROLLER: "CABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQRSTUVWXYZ",
@@ -17,10 +19,11 @@ export default defineConfig({
     // testcontainers startup is 5-15s on first run; allow generous timeouts
     testTimeout: 60_000,
     hookTimeout: 60_000,
-    // `forks` avoids the Prisma WASM-loader issue with `threads`; singleFork
-    // serialises tests so the one globalSetup container isn't raced.
+    // `forks` avoids the Prisma WASM-loader issue with `threads`. Vitest 4+
+    // removed `poolOptions.forks.singleFork`; `fileParallelism: false`
+    // serialises test files so the single globalSetup container isn't raced.
     pool: "forks",
-    poolOptions: { forks: { singleFork: true } },
+    fileParallelism: false,
     globalSetup: ["./src/tests/helpers/global-setup.ts"],
     setupFiles: ["./src/tests/helpers/setup-env.ts"],
     include: ["src/tests/**/*.test.ts"],

@@ -36,23 +36,25 @@ export async function eventsRoutes(app: FastifyInstance) {
       take: 50,
       orderBy: { createdAt: "desc" },
     });
-    return rows.map((row) => ({
-      id: row.id,
-      txHash: row.txHash,
-      ledger: row.ledger,
-      user: row.user,
-      amount: row.amount,
-      chainId: row.chainId,
-      sourceAddr: row.sourceAddr,
-      nonce: row.nonce,
-      // <<#71 split-release>> back-side release fields.
-      destination: row.destination,
-      released: row.released,
-      releaseTxHash: row.releaseTxHash,
-      releaseAttempts: row.releaseAttempts,
-      status: row.status,
-      createdAt: row.createdAt,
-    }));
+    return rows.map((row) =>
+      serializeEvent({
+        id: row.id,
+        txHash: row.txHash,
+        ledger: row.ledger,
+        user: row.user,
+        amount: row.amount,
+        chainId: row.chainId,
+        sourceAddr: row.sourceAddr,
+        nonce: row.nonce,
+        // <<#71 split-release>> back-side release fields.
+        destination: row.destination,
+        released: row.released,
+        releaseTxHash: row.releaseTxHash,
+        releaseAttempts: row.releaseAttempts,
+        status: row.status,
+        createdAt: row.createdAt,
+      }),
+    );
   });
 
   /**
@@ -67,18 +69,20 @@ export async function eventsRoutes(app: FastifyInstance) {
       take: 50,
       orderBy: { createdAt: "desc" },
     });
-    return rows.map((row) => ({
-      txHash: row.txHash,
-      nonce: row.nonce,
-      chainId: row.chainId,
-      sourceAddr: row.sourceAddr,
-      amount: row.amount,
-      released: row.released,
-      releaseTxHash: row.releaseTxHash,
-      releaseAttempts: row.releaseAttempts,
-      lastError: row.lastError,
-      createdAt: row.createdAt,
-    }));
+    return rows.map((row) =>
+      serializeEvent({
+        txHash: row.txHash,
+        nonce: row.nonce,
+        chainId: row.chainId,
+        sourceAddr: row.sourceAddr,
+        amount: row.amount,
+        released: row.released,
+        releaseTxHash: row.releaseTxHash,
+        releaseAttempts: row.releaseAttempts,
+        lastError: row.lastError,
+        createdAt: row.createdAt,
+      }),
+    );
   });
 
   app.get("/v1/lending-events", async (req) => {
