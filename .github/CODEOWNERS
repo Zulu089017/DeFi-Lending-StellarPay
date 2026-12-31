@@ -1,49 +1,12 @@
 # CODEOWNERS — default reviewers for StellarPay
-#
-# NOTE: This is a *template* file. The team handles below (`@stellar-payment-gateway/*`)
-# are placeholders that **do not exist** in the current GitHub org, so
-# no review requests will fire until the teams are created and the
-# handles are updated. When the team is established, run a one-time
-# search-and-replace to put the real GitHub team names here.
-#
-# GitHub CODEOWNERS syntax: the last matching pattern wins. Owners are
-# requested for review automatically on PRs that touch a matching path.
-
-# Default owner for everything in the repo
-*       @stellar-payment-gateway/maintainers
-
-# Soroban smart contracts (Rust)
-contracts/contracts/wrapped_asset/        @stellar-payment-gateway/soroban-reviewers
-contracts/contracts/oracle/               @stellar-payment-gateway/soroban-reviewers
-contracts/contracts/collateral_vault/     @stellar-payment-gateway/soroban-reviewers
-contracts/contracts/lending_pool/         @stellar-payment-gateway/soroban-reviewers
-contracts/contracts/liquidation/          @stellar-payment-gateway/soroban-reviewers
-contracts/contracts/lending_controller/   @stellar-payment-gateway/soroban-reviewers
-contracts/Cargo.toml                     @stellar-payment-gateway/soroban-reviewers
-contracts/scripts/                       @stellar-payment-gateway/soroban-reviewers
-
-# EVM contracts (Solidity)
-contracts/contracts/                         @stellar-payment-gateway/evm-reviewers
-contracts/test/                              @stellar-payment-gateway/evm-reviewers
-contracts/scripts/                           @stellar-payment-gateway/evm-reviewers
-contracts/hardhat.config.ts                  @stellar-payment-gateway/evm-reviewers
-
-# Off-chain services (TypeScript)
-services/payment/        @stellar-payment-gateway/offchain-reviewers
-services/cron/       @stellar-payment-gateway/offchain-reviewers
-services/indexer/       @stellar-payment-gateway/offchain-reviewers
-api/           @stellar-payment-gateway/offchain-reviewers
-packages/sdk/           @stellar-payment-gateway/offchain-reviewers
-
-# Frontend
-apps/web/      @stellar-payment-gateway/frontend-reviewers
-
-# Infrastructure & docs
-infra/         @stellar-payment-gateway/devops-reviewers
-docs/          @stellar-payment-gateway/docs-reviewers
-.github/       @stellar-payment-gateway/devops-reviewers
-
-# Anything security-sensitive
-SECURITY.md    @stellar-payment-gateway/security-reviewers
-docs/security.md  @stellar-payment-gateway/security-reviewers
-docs/invariants.md @stellar-payment-gateway/security-reviewers
+# Valid owner: the repository maintainer (@ZuLu0890). GitHub user handles,
+# not nonexistent organisation teams, are used so review requests fire.
+*                               @ZuLu0890
+/contracts/                     @ZuLu0890
+/apps/                          @ZuLu0890
+/services/                      @ZuLu0890
+/packages/                      @ZuLu0890
+/.github/                       @ZuLu0890
+SECURITY.md                     @ZuLu0890
+docs/security.md                @ZuLu0890
+docs/invariants.md              @ZuLu0890

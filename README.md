@@ -408,7 +408,9 @@ A scripted, manual walkthrough of the same flow on testnet lives in
 
 CI (`.github/workflows/ci.yml`) has five jobs: `lint-configs`,
 `soroban-contracts`, `evm-contracts`, `ts-services` (matrix of 5 packages) and
-`frontend`.
+`frontend`. A CodeQL workflow (`rust` and `javascript-typescript`) was added on
+2026-12-31. Actions are pinned to commit SHAs and the workflow token is
+read-only.
 
 **Results below were executed locally on 2026-11-01** (Node v24.22.2, pnpm
 10.0.0, npm 11.19.0, Rust 1.91.0 + `wasm32v1-none`) with the repository's own
@@ -477,8 +479,19 @@ node scripts/verify-deployments.mjs   # checks every manifest contract id agains
     (transitive `testcontainers`/`vitest` chain); the audit step in CI is
     advisory (`|| true`) until those majors can be bumped.
   - No formal smart-contract audit, no bug-bounty programme, no mainnet.
-- **`cargo audit` / `npm audit` for the Rust workspace** are not part of CI yet
-  — tracked in the backlog.
+- **`cargo audit` / `npm audit` for the monorepo workspace** are not part of CI
+  in this repository — tracked in the backlog.
+- **2026-12-31 remediation:** removed the unverified `security@spg.xyz` contact
+  and placeholder bounty table, replaced the nonexistent team `CODEOWNERS` with
+  `@ZuLu0890`, removed `spg.xyz` email/Twitter values from `stellar.toml` and
+  the deploy template, and added CodeQL. Branch protection (`main`), secret
+  scanning, push protection, Dependabot alerts and read-only default workflow
+  permissions are enabled and verified. See the
+  [remediation record](https://github.com/Zulu089017/StellarPay-Documentation/blob/main/security-remediation-2026-12-31.md).
+- **Still blocked:** hosted deployment
+  ([issue #82](https://github.com/Zulu089017/DeFi-Lending-StellarPay/issues/82))
+  and contract redeploy
+  ([StellarPay-Contracts issue #14](https://github.com/Zulu089017/StellarPay-Contracts/issues/14)).
 
 ## Known limitations
 
