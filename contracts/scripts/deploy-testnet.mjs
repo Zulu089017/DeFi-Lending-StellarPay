@@ -550,7 +550,7 @@ ORG_DBA = "StellarPay"
 # project-controlled domain is live.
 ORG_URL = "https://github.com/Zulu089017/DeFi-Lending-StellarPay"
 ORG_DESCRIPTION = "Cross-chain lending protocol settled on Stellar with automated liquidation."
-# No verified project email or Twitter handle exists yet, and `spg.xyz` is
+# No verified project email or Twitter handle exists yet, and \`spg.xyz\` is
 # not a domain this project controls. Both fields are optional in SEP-1
 # and stay unset until a project-owned domain/account is confirmed.
 ORG_GITHUB = "https://github.com/Zulu089017/DeFi-Lending-StellarPay"
