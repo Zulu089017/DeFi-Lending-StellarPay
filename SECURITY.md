@@ -25,11 +25,9 @@ details.
 
 <https://github.com/Zulu089017/DeFi-Lending-StellarPay/security/advisories/new>
 
-**Alternative — email `security@spg.xyz`.** Note that `spg.xyz` is _not_ a
-domain this project currently controls (it resolves to an unrelated third-party
-site), so a report sent there may not reach the maintainers. Use the GitHub
-channel above whenever it is available, and treat the address as a fallback
-only.
+GitHub private vulnerability reporting is the **only** reporting channel. The
+project owns no mail domain, so no security email address is published. Do not
+send reports to any address on a domain the project does not control.
 
 Include: description and impact; PoC or steps; affected subproject and version;
 name for credit (optional). Acknowledged within **3 business days**; critical
@@ -40,18 +38,12 @@ mutual agreement).
 no legal action. No mainnet exists; don't exfiltrate/destroy data or disrupt
 users.
 
-## Bug bounty (post-audit)
+## Bug bounty
 
-Launch within 60 days of the audit report. **In scope:** the 7 Soroban contracts
-and `Bridge.sol` (EVM testnets). **Out of scope until mainnet:** off-chain
-services, SDK, dashboards. Paid in wTKN.
-
-| Severity | Example                                | Payout (USD)          |
-| -------- | -------------------------------------- | --------------------- |
-| Critical | Unauthorized mint / loss of user funds | $[CRITICAL — fill in] |
-| High     | Insolvency, health-factor bypass       | $[HIGH — fill in]     |
-| Medium   | Griefing / minor corruption            | $[MEDIUM — fill in]   |
-| Low      | Informational only                     | $[LOW — fill in]      |
+No bug bounty programme is active. Payout amounts have not been approved, so no
+bounty is offered or implied and no placeholder amounts are published. The
+coordinated disclosure policy above applies. A bounty may be announced after an
+external audit and funding are in place; do not assume any payment.
 
 ## Known risks (from `docs/invariants.md`)
 

@@ -84,6 +84,6 @@ emergency. View functions remain accessible.
 **How do I report a security vulnerability?** Do not open a public issue. Use
 GitHub's private vulnerability reporting
 (<https://github.com/Zulu089017/DeFi-Lending-StellarPay/security/advisories/new>).
-`security@spg.xyz` is listed as a fallback, but `spg.xyz` is not a domain this
-project controls, so prefer the GitHub channel. See
-[SECURITY.md](../SECURITY.md) for the disclosure policy.
+GitHub private vulnerability reporting is the only channel; the project
+publishes no security email address. See [SECURITY.md](../SECURITY.md) for the
+disclosure policy.

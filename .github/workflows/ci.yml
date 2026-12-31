@@ -12,15 +12,18 @@ env:
   # requires Node >= 22.5 (webidl.util.markAsUncloneable).
   NODE_VERSION: 22
 
+permissions:
+  contents: read
+
 jobs:
   # ─── Lint all non-code files ───
   lint-configs:
     name: Lint config files
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: "${{ env.NODE_VERSION }}", cache: pnpm }
       # Install the workspace so `pnpm exec prettier` resolves the
       # lockfile-pinned version (3.9.6). A bare `npx prettier` without
@@ -37,7 +40,7 @@ jobs:
     env:
       SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2: "1"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # soroban-sdk 29.0.1 has MSRV 1.91.0 and its build.rs rejects the
       # `wasm32-unknown-unknown` target on Rust 1.82+ (reference-types /
       # multi-value features), requiring `wasm32v1-none` instead.
@@ -47,7 +50,7 @@ jobs:
       # --locked forbids, failing the job). The spec-shaking build-script
       # gate is satisfied by the job-level
       # SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2 env var.
-      - uses: dtolnay/rust-toolchain@1.91.0
+      - uses: dtolnay/rust-toolchain@62b06d8e4ae0728df1020d4e7e75e9a881fca394 # 1.91.0
         with:
           targets: wasm32v1-none
           # Block style is required: the action's `components` input takes a
@@ -57,7 +60,7 @@ jobs:
           components: rustfmt, clippy
         env:
           RUSTC_BOOTSTRAP: "1"
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with: { workspaces: "./contracts", shared-key: "soroban" }
       - run: cargo fmt --all -- --check
       - run: cargo check --workspace --locked --target wasm32v1-none --release
@@ -71,9 +74,9 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: ./contracts } }
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           {
             node-version: "${{ env.NODE_VERSION }}",
@@ -81,7 +84,7 @@ jobs:
             cache-dependency-path: contracts/package-lock.json,
           }
       - run: npm ci
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             contracts/cache
@@ -90,7 +93,7 @@ jobs:
       - run: npx hardhat compile
       - run: npx hardhat test
       - name: Slither static analysis
-        uses: crytic/slither-action@v0.4.2
+        uses: crytic/slither-action@b52cc1cbfee9ca3e8722dd5224299d16c9a6b80f # v0.4.2
         with:
           target: contracts
           solc-version: 0.8.24
@@ -130,9 +133,9 @@ jobs:
           - service: sdk
             prisma: false
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: "${{ env.NODE_VERSION }}", cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - if: matrix.prisma
@@ -152,9 +155,9 @@ jobs:
     name: Frontend
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: "${{ env.NODE_VERSION }}", cache: pnpm }
       - run: pnpm install --frozen-lockfile
       # @stellar-payment-gateway/dashboard depends on @stellar-payment-gateway/sdk via `workspace:*`;
